@@ -103,7 +103,9 @@ main{padding:20px max(4vw,14px) 60px;max-width:1240px;margin:0 auto}
 table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12px;color:var(--mute);font-weight:600}tbody tr{cursor:pointer}tbody tr:hover{background:light-dark(#f6f9fc,#182739)}
 .st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-.st.New{background:#e8eefc;color:#2848a8}.st.Quoted{background:#fff1e0;color:#a85300}.st.Booked{background:#e3f1ff;color:#0b3d82}.st.Done{background:#e6f6ea;color:#1d7a3a}.st.Paid{background:#1d7a3a;color:#fff}.st.Lost{background:#eee;color:#666}
+.st.New{background:#e8eefc;color:#2848a8}.st.Quoted{background:#fff1e0;color:#a85300}.st.Booked{background:#e3f1ff;color:#0b3d82}.st.Done{background:#e6f6ea;color:#1d7a3a}.st.Paid{background:#1d7a3a;color:#fff}.st.Declined{background:#fbe9e7;color:#a5281b}
+.ab{min-height:36px;padding:0 12px;border-radius:8px;border:0;font-weight:600;cursor:pointer;margin:4px 4px 0 0;font-size:14px}.ab.ok{background:#1d7a3a;color:#fff}.ab.no{background:transparent;border:1px solid var(--red);color:var(--red)}
+.team{display:inline-block;font-size:11px;font-weight:700;background:var(--blue);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:flow-root;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:left;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}.stack .r{text-align:left}}
 </style>
@@ -114,7 +116,7 @@ th{font-size:12px;color:var(--mute);font-weight:600}tbody tr{cursor:pointer}tbod
     <button class="btn" id="newJob" type="button">+ New job</button>
   </div>
   <div class="chips" id="stc"></div>
-  <div class="card"><table class="stack"><thead><tr><th>Date</th><th>Customer</th><th>Suburb</th><th>Service</th><th class="r">Price</th><th>Status</th><th>Who</th></tr></thead><tbody id="jt"></tbody></table><div class="empty hide" id="je">No jobs here yet. Add a quote request with “+ New job”.</div></div>
+  <div class="card"><table class="stack"><thead><tr><th>Date</th><th>Customer</th><th>Suburb</th><th>Service</th><th class="r">Price</th><th>Status</th><th>Crew</th></tr></thead><tbody id="jt"></tbody></table><div class="empty hide" id="je">No jobs here yet. Add a quote request with “+ New job”.</div></div>
 </section>
 
 <!-- CALENDAR -->
@@ -146,13 +148,14 @@ th{font-size:12px;color:var(--mute);font-weight:600}tbody tr{cursor:pointer}tbod
 .two .card{padding:16px}.two h3{font-size:18px;margin-bottom:10px}
 .ef{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.ef .full{grid-column:1/-1}
 .x{border:0;background:none;color:var(--red);cursor:pointer;min-height:36px;padding:0 6px}
+.rcb{border:0;padding:0;background:none;cursor:pointer}.rcb img{width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-money" class="hide">
   <div class="calh"><h2 id="mT"></h2><button class="btn ghost" id="mp" type="button" aria-label="Previous month">‹</button><button class="btn ghost" id="mt" type="button">This month</button><button class="btn ghost" id="mn" type="button" aria-label="Next month">›</button></div>
   <div class="tiles" id="tiles"></div>
   <div class="two">
-    <div class="card"><h3>Who did what this month</h3><table><thead><tr><th>Person</th><th class="r">Jobs done</th><th class="r">Earned</th><th class="r">Spent</th></tr></thead><tbody id="pp"></tbody></table>
+    <div class="card"><h3>Who did what this month</h3><table><thead><tr><th>Person</th><th class="r">Jobs done</th><th class="r">Their share</th><th class="r">Spent</th></tr></thead><tbody id="pp"></tbody></table>
       <h3 style="margin-top:20px">Waiting to be paid</h3><table><tbody id="owe"></tbody></table></div>
     <div class="card"><h3>Add an expense</h3>
       <form class="ef" id="ef">
@@ -161,9 +164,10 @@ th{font-size:12px;color:var(--mute);font-weight:600}tbody tr{cursor:pointer}tbod
         <div><label for="ec">Category</label><select id="ec"><option>Fuel</option><option>Chemicals</option><option>Equipment</option><option>Repairs</option><option>Insurance</option><option>Advertising</option><option>Other</option></select></div>
         <div><label for="eb">Paid by</label><select id="eb"></select></div>
         <div class="full"><label for="en">Note</label><input id="en" placeholder="E.g. 20 L sodium hypochlorite"></div>
-        <div class="full"><button class="btn" type="submit">Add expense</button></div>
+        <div class="full"><label for="er">Receipt photo (optional): take a photo or pick one</label><input id="er" type="file" accept="image/*"><img id="erp" class="hide" alt="Receipt preview" style="max-height:120px;margin-top:8px;border-radius:8px;border:1px solid var(--line)"></div>
+        <div class="full"><button class="btn" type="submit">Add expense</button> <span id="emsg" class="mute" role="status" style="margin-left:8px"></span></div>
       </form>
-      <table class="stack"><thead><tr><th>Date</th><th>What</th><th>Who</th><th class="r">Amount</th><th></th></tr></thead><tbody id="et"></tbody></table>
+      <table class="stack"><thead><tr><th>Date</th><th>What</th><th>Who</th><th class="r">Amount</th><th>Receipt</th><th></th></tr></thead><tbody id="et"></tbody></table>
     </div>
   </div>
 </section>
@@ -176,6 +180,8 @@ dialog{border:0;border-radius:16px;padding:0;width:min(620px,calc(100% - 24px));
 dialog::backdrop{background:#0b1420aa}
 .df{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.df .full{grid-column:1/-1}
 .df h2{font-size:22px}.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.acts .btn.danger{margin-right:auto}
+.crew{display:flex;gap:8px;flex-wrap:wrap}.crew label{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;margin:0;color:var(--ink);font-size:15px;font-weight:500;min-height:44px;cursor:pointer}.crew input{width:auto;min-height:0;accent-color:var(--or)}
+.split{display:grid;gap:8px;margin-top:10px;background:var(--bg);border-radius:12px;padding:12px}.srow{display:grid;grid-template-columns:minmax(0,1fr) 6.5em 6em;gap:10px;align-items:center}.srow b{text-align:right;white-space:nowrap}.srow input{min-height:40px;padding:6px 10px}
 @media(max-width:520px){.df{grid-template-columns:minmax(0,1fr)}}
 </style>
 <dialog id="jd"><form class="df" id="jf" method="dialog">
@@ -188,16 +194,21 @@ dialog::backdrop{background:#0b1420aa}
   <div><label for="fst">Status</label><select id="fst"></select></div>
   <div><label for="fd">Job date</label><input id="fd" type="date"></div>
   <div><label for="ft">Start time</label><input id="ft" type="time"></div>
-  <div class="full"><label for="fa">Assigned to</label><select id="fa"></select></div>
+  <div class="full"><label>Who's working on it (pick one or more)</label><div class="crew" id="fcrew"></div></div>
+  <div class="full" id="fsw"><label>Split the payment</label><div class="crew"><label><input type="radio" name="sm" value="even" checked>Split evenly</label><label><input type="radio" name="sm" value="custom">Custom %</label></div><div class="split" id="fsplit"></div><p class="mute" id="fsum" style="margin:6px 0 0;font-size:13px"></p></div>
   <div class="full"><label for="fno">Notes</label><textarea id="fno" rows="3"></textarea></div>
+  <div class="full hide" id="fad" style="background:light-dark(#fff4ec,#2a1d12);border-radius:12px;padding:12px"><strong>New request.</strong> Accept it to book it in and add yourself, or decline it.<div><button class="ab ok" type="button" id="facc">Accept job</button><button class="ab no" type="button" id="fdec">Decline job</button></div></div>
   <p class="full mute" id="fmeta" style="margin:0;font-size:13px"></p>
   <div class="full acts"><button class="btn danger" type="button" id="jdel">Delete</button><button class="btn ghost" type="button" id="jcan">Cancel</button><button class="btn" type="submit">Save</button></div>
 </form></dialog>
 
+<!-- RECEIPT VIEWER -->
+<dialog id="rd"><div class="df"><h2 class="full" id="rdT" style="font-size:18px">Receipt</h2><img id="rdi" class="full" alt="Receipt" style="width:100%;border-radius:10px"><div class="full acts"><button class="btn ghost" type="button" id="rdc">Close</button></div></div></dialog>
+
 <!-- BACKUP DIALOG -->
 <dialog id="bd"><div class="df">
   <h2 class="full">Backup &amp; share data</h2>
-  <p class="full" style="margin:0">Jobs and money are saved <strong>on this device only</strong>. To share with the team or move to another phone, download a backup here and load it on the other device. Loading a backup replaces what's on that device.</p>
+  <p class="full" style="margin:0">Jobs, money and receipt photos are saved <strong>on this device only</strong>. To share with the team or move to another phone, download a backup here and load it on the other device. Loading a backup replaces what's on that device.</p>
   <button class="btn" type="button" id="exp">Download backup</button>
   <div><label for="imp">Load a backup file</label><input id="imp" type="file" accept=".json,application/json"></div>
   <p class="full mute" id="bmsg" style="margin:0" role="status"></p>
@@ -211,11 +222,11 @@ const PEOPLE=[
  {id:"christian",name:"Christian",c:"#2f7de1",h:"d5be437ebb1fdf725345d031c0a04bb79d97783c5c031b4a5b20bc47eb842b11"},
  {id:"alex",name:"Alex",c:"#1f9d55",h:"d2002ac861da6f9666265d53d192d085f389f8ee04512af54febd8693400ce07"}
 ];
-const STATUS=["New","Quoted","Booked","Done","Paid","Lost"];
+const STATUS=["New","Quoted","Booked","Done","Paid","Declined"];
 const K="hps-admin-v1";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=v=>"$"+(Math.round(+v||0)).toLocaleString("en-AU");
+const money=v=>{const n=Math.round(+v||0);return(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-AU")};
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
@@ -224,7 +235,18 @@ const person=id=>PEOPLE.find(p=>p.id===id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let D={jobs:[],exp:[]};
-const load=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(v&&Array.isArray(v.jobs))D={jobs:v.jobs,exp:v.exp||[]}}catch(e){}};
+const fix=()=>{for(const j of D.jobs){if(!Array.isArray(j.crew)){j.crew=j.who?[j.who]:[];delete j.who}if(j.st==="Lost")j.st="Declined";if(j.split===undefined)j.split=null}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(v&&Array.isArray(v.jobs))D={jobs:v.jobs,exp:v.exp||[]}}catch(e){}fix()};
+const shares=j=>{const c=j.crew||[],o={};if(!c.length)return o;
+  const cs=j.split&&c.every(id=>j.split[id]!=null)?c.reduce((t,id)=>t+(+j.split[id]||0),0):0;
+  for(const id of c)o[id]=cs>0&&Math.abs(cs-100)<0.5?(+j.split[id]||0)/100:1/c.length;return o};
+const cColor=j=>(j.crew||[]).length===1?person(j.crew[0])?.c||"#7a8794":(j.crew||[]).length>1?"#0b3d82":"#7a8794";
+const crewHtml=j=>(j.crew||[]).length?j.crew.map(id=>{const p=person(id);return p?`<span style="white-space:nowrap"><span class="dot" style="background:${p.c}"></span>${p.name}</span>`:""}).join(" ")+(j.crew.length>1?'<span class="team">Team</span>':""):'<span class="mute">Nobody yet</span>';
+const has=(j,id)=>(j.crew||[]).includes(id);
+const okImg=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+function decide(id,ok){const j=D.jobs.find(x=>x.id===id);if(!j)return;
+  if(ok){if(!has(j,me.id))j.crew=[...(j.crew||[]),me.id];j.st="Booked"}else j.st="Declined";
+  j.upd=me.id;save();renderAll()}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alertBar("Couldn't save on this device")}};
 const alertBar=m=>{$("bmsg").textContent=m};
 
@@ -255,15 +277,16 @@ document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.cl
   for(const v of ["dash","jobs","cal","money"])$("v-"+v).classList.toggle("hide",v!==view);renderAll()});
 
 const pOpts=(blank)=>(blank?`<option value="">${blank}</option>`:"")+PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
-$("fw").innerHTML=`<option value="">Everyone</option><option value="me">Just me</option>`+PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")+`<option value="none">Unassigned</option>`;
-$("fa").innerHTML=pOpts("Not assigned yet");$("eb").innerHTML=pOpts();
+$("fw").innerHTML=`<option value="">Everyone</option><option value="me">Just me</option>`+PEOPLE.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")+`<option value="team">Team jobs (2+ people)</option><option value="none">Nobody yet</option>`;
+$("eb").innerHTML=pOpts();
+$("fcrew").innerHTML=PEOPLE.map(p=>`<label><input type="checkbox" value="${p.id}"><span class="dot" style="background:${p.c};margin:0"></span>${p.name}</label>`).join("");
 $("fst").innerHTML=STATUS.map(s=>`<option>${s}</option>`).join("");
 
 /* ---- dashboard ---- */
 function renderDash(){
   const now=new Date(),today=ymd(now),pre=today.slice(0,7);
   const dow=(now.getDay()+6)%7,ws=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow)),we=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+6));
-  const live=D.jobs.filter(j=>j.st!=="Lost");
+  const live=D.jobs.filter(j=>j.st!=="Declined");
   const week=live.filter(j=>j.date>=ws&&j.date<=we&&["Booked","Done","Paid"].includes(j.st)).length;
   const doneM=live.filter(j=>["Done","Paid"].includes(j.st)&&(j.date||"").startsWith(pre)).length;
   const open=live.filter(j=>j.st==="New"||j.st==="Quoted").length;
@@ -275,10 +298,10 @@ function renderDash(){
   const mx=Math.max(1,...cnt);
   $("dbars").innerHTML=cnt.map((c,i)=>`<div class="bar1${i===5?" now":""}"><span>${c}</span><i style="height:${c/mx*85}%"></i></div>`).join("");
   $("dlab").innerHTML=ms.map(d=>`<span>${d.toLocaleDateString("en-AU",{month:"short"})}</span>`).join("");
-  const sc={New:"#2848a8",Quoted:"#e07b00",Booked:"#0b3d82",Done:"#1d7a3a",Paid:"#0f5a28",Lost:"#9aa5b1"};
+  const sc={New:"#2848a8",Quoted:"#e07b00",Booked:"#0b3d82",Done:"#1d7a3a",Paid:"#0f5a28",Declined:"#c0392b"};
   const smx=Math.max(1,...STATUS.map(s=>D.jobs.filter(j=>j.st===s).length));
   $("dst").innerHTML=STATUS.map(s=>{const n=D.jobs.filter(j=>j.st===s).length;return `<div class="hrow"><span>${s}</span><span class="t"><i style="width:${n/smx*100}%;background:${sc[s]}"></i></span><b>${n}</b></div>`}).join("");
-  const pc=PEOPLE.map(p=>[p,live.filter(j=>j.who===p.id&&(j.date||"").startsWith(pre)&&["Booked","Done","Paid"].includes(j.st)).length]);
+  const pc=PEOPLE.map(p=>[p,live.filter(j=>has(j,p.id)&&(j.date||"").startsWith(pre)&&["Booked","Done","Paid"].includes(j.st)).length]);
   const pmx=Math.max(1,...pc.map(x=>x[1]));
   $("dpp").innerHTML=pc.map(([p,n])=>`<div class="hrow"><span>${p.name}</span><span class="t"><i style="width:${n/pmx*100}%;background:${p.c}"></i></span><b>${n}</b></div>`).join("");
 }
@@ -287,37 +310,65 @@ function renderDash(){
 let stF="";
 function renderJobs(){
   const q=$("q").value.trim().toLowerCase(),w=$("fw").value;
-  const byW=D.jobs.filter(j=>!w||(w==="me"?j.who===me.id:w==="none"?!j.who:j.who===w))
+  const byW=D.jobs.filter(j=>!w||(w==="me"?has(j,me.id):w==="none"?!(j.crew||[]).length:w==="team"?(j.crew||[]).length>1:has(j,w)))
     .filter(j=>!q||[j.name,j.phone,j.sub,j.svc,j.notes].join(" ").toLowerCase().includes(q));
   $("stc").innerHTML=[["","All",byW.length],...STATUS.map(s=>[s,s,byW.filter(j=>j.st===s).length])]
     .map(([v,l,n])=>`<button type="button" data-s="${v}" aria-pressed="${stF===v}">${l}<b>${n}</b></button>`).join("");
   const rows=byW.filter(j=>!stF||j.st===stF).sort((a,b)=>(STATUS.indexOf(a.st)-STATUS.indexOf(b.st))||((a.date||"9")>(b.date||"9")?1:-1));
-  $("jt").innerHTML=rows.map(j=>{const p=person(j.who);return `<tr data-id="${esc(j.id)}"><td data-l="Date">${esc(nice(j.date))}${j.time?" · "+esc(j.time):""}</td><td data-l="Customer"><strong>${esc(j.name)}</strong>${j.phone?`<div class="mute">${esc(j.phone)}</div>`:""}</td><td data-l="Suburb">${esc(j.sub)}</td><td data-l="Service">${esc(j.svc)}</td><td data-l="Price" class="r">${j.price?money(j.price):"—"}</td><td data-l="Status"><span class="st ${esc(j.st)}">${esc(j.st)}</span></td><td data-l="Who">${p?`<span class="dot" style="background:${p.c}"></span>${p.name}`:'<span class="mute">—</span>'}</td></tr>`}).join("");
+  $("jt").innerHTML=rows.map(j=>{const ad=(j.st==="New"||j.st==="Quoted")?`<div><button class="ab ok" type="button" data-acc="${esc(j.id)}">Accept</button><button class="ab no" type="button" data-dec="${esc(j.id)}">Decline</button></div>`:"";return `<tr data-id="${esc(j.id)}"><td data-l="Date">${esc(nice(j.date))}${j.time?" · "+esc(j.time):""}</td><td data-l="Customer"><strong>${esc(j.name)}</strong>${j.phone?`<div class="mute">${esc(j.phone)}</div>`:""}</td><td data-l="Suburb">${esc(j.sub)}</td><td data-l="Service">${esc(j.svc)}</td><td data-l="Price" class="r">${j.price?money(j.price):"—"}</td><td data-l="Status"><span class="st ${esc(j.st)}">${esc(j.st)}</span>${ad}</td><td data-l="Crew">${crewHtml(j)}</td></tr>`}).join("");
   $("je").classList.toggle("hide",rows.length>0);
 }
 $("stc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stF=b.dataset.s;renderJobs()});
 $("q").addEventListener("input",renderJobs);$("fw").addEventListener("change",renderJobs);
-$("jt").addEventListener("click",e=>{const r=e.target.closest("tr");if(r)openJob(r.dataset.id)});
+$("jt").addEventListener("click",e=>{const a=e.target.closest("[data-acc]"),d=e.target.closest("[data-dec]");
+  if(a){decide(a.dataset.acc,true);return}if(d){decide(d.dataset.dec,false);return}
+  const r=e.target.closest("tr");if(r)openJob(r.dataset.id)});
 $("newJob").addEventListener("click",()=>openJob(null));
 
-let editing=null,delArm=false;
+let editing=null,delArm=false,sp={};
+const crewSel=()=>[...$("fcrew").querySelectorAll("input:checked")].map(i=>i.value);
+const mode=()=>document.querySelector('input[name=sm]:checked').value;
+function renderSplit(){
+  const c=crewSel(),pr=+$("fpr").value||0,cu=mode()==="custom";
+  $("fsw").classList.toggle("hide",c.length<2);if(c.length<2){$("fsum").textContent="";return}
+  for(const id of c)if(sp[id]==null)sp[id]=Math.round(100/c.length*10)/10;
+  $("fsplit").innerHTML=c.map(id=>{const p=person(id),pct=cu?+sp[id]||0:100/c.length;
+    return `<div class="srow"><span><span class="dot" style="background:${p.c}"></span>${p.name}</span>${cu?`<input type="number" min="0" max="100" step="1" inputmode="decimal" data-sp="${id}" value="${sp[id]}" aria-label="${p.name} percent">`:`<span>${Math.round(pct*10)/10}%</span>`}<b>${money(pr*pct/100)}</b></div>`}).join("");
+  const tot=cu?c.reduce((t,id)=>t+(+sp[id]||0),0):100;
+  $("fsum").textContent=cu?(Math.abs(tot-100)<0.5?"Adds up to 100%.":`Adds up to ${Math.round(tot*10)/10}%. It needs to be 100%.`):`Each person gets an equal share${pr?"":". Add a price to see the dollar amounts"}.`;
+  $("fsum").style.color=cu&&Math.abs(tot-100)>=0.5?"var(--red)":"";
+}
+$("fcrew").addEventListener("change",renderSplit);
+document.querySelectorAll('input[name=sm]').forEach(r=>r.addEventListener("change",()=>{if(mode()==="custom"){const c=crewSel();sp={};for(const id of c)sp[id]=Math.round(100/c.length)}renderSplit()}));
+$("fpr").addEventListener("input",renderSplit);
+$("fsplit").addEventListener("input",e=>{const i=e.target.closest("[data-sp]");if(!i)return;sp[i.dataset.sp]=i.value;
+  const c=crewSel(),pr=+$("fpr").value||0;i.closest(".srow").querySelector("b").textContent=money(pr*(+i.value||0)/100);
+  const tot=c.reduce((t,id)=>t+(+sp[id]||0),0);$("fsum").textContent=Math.abs(tot-100)<0.5?"Adds up to 100%.":`Adds up to ${Math.round(tot*10)/10}%. It needs to be 100%.`;$("fsum").style.color=Math.abs(tot-100)<0.5?"":"var(--red)"});
 function openJob(id,date){
-  const j=id?D.jobs.find(x=>x.id===id):{name:"",phone:"",sub:"",svc:"Driveway",price:"",st:date?"Booked":"New",date:date||"",time:"",who:date?me.id:"",notes:""};
+  const j=id?D.jobs.find(x=>x.id===id):{name:"",phone:"",sub:"",svc:"Driveway",price:"",st:date?"Booked":"New",date:date||"",time:"",crew:date?[me.id]:[],split:null,notes:""};
   editing=id;delArm=false;$("jdel").textContent="Delete";
   $("jdT").textContent=id?"Edit job":"New job";$("jdel").classList.toggle("hide",!id);
   $("fn").value=j.name;$("fp").value=j.phone;$("fs").value=j.sub;$("fv").value=j.svc;$("fpr").value=j.price;
-  $("fst").value=j.st;$("fd").value=j.date;$("ft").value=j.time;$("fa").value=j.who||"";$("fno").value=j.notes;
+  $("fst").value=j.st;$("fd").value=j.date;$("ft").value=j.time;$("fno").value=j.notes;
+  for(const i of $("fcrew").querySelectorAll("input"))i.checked=(j.crew||[]).includes(i.value);
+  sp=j.split?{...j.split}:{};document.querySelector(`input[name=sm][value=${j.split?"custom":"even"}]`).checked=true;renderSplit();
+  $("fad").classList.toggle("hide",!(id&&(j.st==="New"||j.st==="Quoted")));
   $("fmeta").textContent=id?`Added by ${person(j.by)?.name||"?"}${j.upd?`, last changed by ${person(j.upd)?.name||"?"}`:""}.`:"";
   $("jd").showModal();$("fn").focus();
 }
 $("jf").addEventListener("submit",e=>{
   if(!$("fn").value.trim()){e.preventDefault();$("fn").focus();return}
-  const v={name:$("fn").value.trim(),phone:$("fp").value.trim(),sub:$("fs").value.trim(),svc:$("fv").value,price:$("fpr").value,st:$("fst").value,date:$("fd").value,time:$("ft").value,who:$("fa").value,notes:$("fno").value.trim()};
+  const crew=crewSel();let split=null;
+  if(crew.length>1&&mode()==="custom"){split={};for(const id of crew)split[id]=+sp[id]||0;
+    if(Math.abs(crew.reduce((t,id)=>t+split[id],0)-100)>=0.5){e.preventDefault();$("fsum").scrollIntoView({block:"center"});return}}
+  const v={name:$("fn").value.trim(),phone:$("fp").value.trim(),sub:$("fs").value.trim(),svc:$("fv").value,price:$("fpr").value,st:$("fst").value,date:$("fd").value,time:$("ft").value,crew,split,notes:$("fno").value.trim()};
   if(editing){const j=D.jobs.find(x=>x.id===editing);Object.assign(j,v,{upd:me.id});if(v.st==="Paid"&&!j.paidOn)j.paidOn=v.date||ymd(new Date())}
   else D.jobs.push({...v,id:uid(),by:me.id,added:ymd(new Date()),paidOn:v.st==="Paid"?(v.date||ymd(new Date())):""});
   save();renderAll();
 });
 $("jcan").addEventListener("click",()=>$("jd").close());
+$("facc").addEventListener("click",()=>{$("jd").close();decide(editing,true)});
+$("fdec").addEventListener("click",()=>{$("jd").close();decide(editing,false)});
 $("jdel").addEventListener("click",()=>{if(!delArm){delArm=true;$("jdel").textContent="Tap again to delete";return}
   D.jobs=D.jobs.filter(x=>x.id!==editing);save();$("jd").close();renderAll()});
 
@@ -329,13 +380,13 @@ function renderCal(){
   const first=new Date(y,m,1),off=(first.getDay()+6)%7,startD=new Date(y,m,1-off);
   let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="h">${d}</div>`).join("");
   for(let i=0;i<42;i++){const d=new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+i),k=ymd(d);
-    const js=D.jobs.filter(j=>j.date===k&&j.st!=="Lost").sort((a,b)=>(a.time||"")>(b.time||"")?1:-1);
-    h+=`<div class="day${d.getMonth()!==m?" out":""}${k===today?" today":""}" data-d="${k}"><span class="n">${d.getDate()}</span>${js.map(j=>`<button type="button" class="ev" data-id="${esc(j.id)}" style="background:${person(j.who)?.c||"#7a8794"}">${j.time?esc(j.time)+" ":""}${esc(j.name)}</button>`).join("")}</div>`;
+    const js=D.jobs.filter(j=>j.date===k&&j.st!=="Declined").sort((a,b)=>(a.time||"")>(b.time||"")?1:-1);
+    h+=`<div class="day${d.getMonth()!==m?" out":""}${k===today?" today":""}" data-d="${k}"><span class="n">${d.getDate()}</span>${js.map(j=>`<button type="button" class="ev" data-id="${esc(j.id)}" style="background:${cColor(j)}">${j.time?esc(j.time)+" ":""}${j.crew&&j.crew.length>1?"Team · ":""}${esc(j.name)}</button>`).join("")}</div>`;
     if(i>=34&&d.getMonth()!==m&&i%7===6)break;}
   $("cal").innerHTML=h;
-  $("leg").innerHTML=PEOPLE.map(p=>`<span><span class="dot" style="background:${p.c}"></span>${p.name}</span>`).join("")+`<span><span class="dot" style="background:#7a8794"></span>Unassigned</span><span class="mute">Tap a day to add a job</span>`;
+  $("leg").innerHTML=PEOPLE.map(p=>`<span><span class="dot" style="background:${p.c}"></span>${p.name}</span>`).join("")+`<span><span class="dot" style="background:#0b3d82"></span>Team job</span><span><span class="dot" style="background:#7a8794"></span>Nobody yet</span><span class="mute">Tap a day to add a job</span>`;
   const up=D.jobs.filter(j=>j.date>=today&&j.st==="Booked").sort((a,b)=>(a.date+(a.time||""))>(b.date+(b.time||""))?1:-1).slice(0,8);
-  $("ag").innerHTML=up.length?up.map(j=>`<li data-id="${esc(j.id)}"><span class="dot" style="background:${person(j.who)?.c||"#7a8794"}"></span><strong>${esc(nice(j.date))}${j.time?" "+esc(j.time):""}</strong> · ${esc(j.name)}, ${esc(j.sub)} · ${esc(j.svc)}</li>`).join(""):`<li class="mute" style="cursor:default">No booked jobs coming up.</li>`;
+  $("ag").innerHTML=up.length?up.map(j=>`<li data-id="${esc(j.id)}"><span class="dot" style="background:${cColor(j)}"></span><strong>${esc(nice(j.date))}${j.time?" "+esc(j.time):""}</strong> · ${esc(j.name)}, ${esc(j.sub)} · ${esc(j.svc)} · ${(j.crew||[]).map(id=>person(id)?.name).filter(Boolean).join(" + ")||"nobody yet"}</li>`).join(""):`<li class="mute" style="cursor:default">No booked jobs coming up.</li>`;
 }
 $("cal").addEventListener("click",e=>{const ev=e.target.closest(".ev");if(ev){openJob(ev.dataset.id);return}const d=e.target.closest(".day");if(d)openJob(null,d.dataset.d)});
 $("ag").addEventListener("click",e=>{const li=e.target.closest("li[data-id]");if(li)openJob(li.dataset.id)});
@@ -355,17 +406,24 @@ function renderMoney(){
   const owedT=owed.reduce((s,j)=>s+(+j.price||0),0);
   $("tiles").innerHTML=[["Money in (paid jobs)",money(inc),`${paid.length} job${paid.length===1?"":"s"}`],["Money out",money(out),`${ex.length} expense${ex.length===1?"":"s"}`],["Profit",money(inc-out),inc?Math.round((inc-out)/inc*100)+"% margin":"—"],["Waiting to be paid",money(owedT),`${owed.length} job${owed.length===1?"":"s"}, all time`]]
     .map(([l,v,s],i)=>`<div class="card tile"><div class="mute" style="font-weight:600;font-size:13px">${l}</div><div class="v" style="${i===2?`color:${inc-out<0?"var(--red)":"#1d7a3a"}`:""}">${v}</div><div class="mute" style="font-size:13px">${s}</div></div>`).join("");
-  $("pp").innerHTML=PEOPLE.map(p=>{const pj=paid.filter(j=>j.who===p.id),done=D.jobs.filter(j=>j.who===p.id&&(j.st==="Done"||j.st==="Paid")&&(j.date||"").startsWith(pre));
-    return `<tr><td><span class="dot" style="background:${p.c}"></span>${p.name}</td><td class="r">${done.length}</td><td class="r">${money(pj.reduce((s,j)=>s+(+j.price||0),0))}</td><td class="r">${money(ex.filter(x=>x.by===p.id).reduce((s,x)=>s+(+x.amt||0),0))}</td></tr>`}).join("");
-  $("owe").innerHTML=owed.length?owed.map(j=>`<tr data-id="${esc(j.id)}" style="cursor:pointer"><td>${esc(j.name)}<div class="mute">${esc(nice(j.date))} · ${esc(j.svc)}</div></td><td class="r">${j.price?money(j.price):"—"}</td></tr>`).join(""):`<tr><td class="mute">Nobody owes you anything right now.</td></tr>`;
+  $("pp").innerHTML=PEOPLE.map(p=>{const earn=paid.reduce((s,j)=>s+(+j.price||0)*(shares(j)[p.id]||0),0),done=D.jobs.filter(j=>has(j,p.id)&&(j.st==="Done"||j.st==="Paid")&&(j.date||"").startsWith(pre));
+    return `<tr><td><span class="dot" style="background:${p.c}"></span>${p.name}</td><td class="r">${done.length}</td><td class="r">${money(earn)}</td><td class="r">${money(ex.filter(x=>x.by===p.id).reduce((s,x)=>s+(+x.amt||0),0))}</td></tr>`}).join("");
+  $("owe").innerHTML=owed.length?owed.map(j=>`<tr data-id="${esc(j.id)}" style="cursor:pointer"><td>${esc(j.name)}<div class="mute">${esc(nice(j.date))} · ${esc(j.svc)}</div></td><td class="r">${j.price?money(j.price):"—"}<div class="mute" style="font-size:12px">${Object.entries(shares(j)).map(([id,f])=>`${person(id)?.name} ${money((+j.price||0)*f)}`).join(", ")}</div></td></tr>`).join(""):`<tr><td class="mute">Nobody owes you anything right now.</td></tr>`;
   const exs=[...ex].sort((a,b)=>a.date<b.date?1:-1);
-  $("et").innerHTML=exs.length?exs.map(x=>`<tr><td data-l="Date">${esc(nice(x.date))}</td><td data-l="What">${esc(x.cat)}${x.note?`<div class="mute">${esc(x.note)}</div>`:""}</td><td data-l="Who">${esc(person(x.by)?.name||"")}</td><td data-l="Amount" class="r">$${(+x.amt).toFixed(2)}</td><td><button class="x" type="button" data-x="${esc(x.id)}" aria-label="Delete expense">Remove</button></td></tr>`).join(""):`<tr><td class="mute" colspan="5">No expenses this month.</td></tr>`;
+  $("et").innerHTML=exs.length?exs.map(x=>`<tr><td data-l="Date">${esc(nice(x.date))}</td><td data-l="What">${esc(x.cat)}${x.note?`<div class="mute">${esc(x.note)}</div>`:""}</td><td data-l="Who">${esc(person(x.by)?.name||"")}</td><td data-l="Amount" class="r">$${(+x.amt).toFixed(2)}</td><td data-l="Receipt">${okImg(x.rc)?`<button class="rcb" type="button" data-rc="${esc(x.id)}" aria-label="View receipt"><img src="${x.rc}" alt=""></button>`:'<span class="mute">—</span>'}</td><td><button class="x" type="button" data-x="${esc(x.id)}" aria-label="Delete expense">Remove</button></td></tr>`).join(""):`<tr><td class="mute" colspan="6">No expenses this month.</td></tr>`;
 }
 $("owe").addEventListener("click",e=>{const r=e.target.closest("tr[data-id]");if(r)openJob(r.dataset.id)});
+let rcData="";
+const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",0.6))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+$("er").addEventListener("change",async e=>{const f=e.target.files[0];rcData="";$("erp").classList.add("hide");if(!f)return;
+  try{rcData=await shrink(f);$("erp").src=rcData;$("erp").classList.remove("hide");$("emsg").textContent=""}catch(err){$("emsg").textContent="Couldn't read that photo."}});
 $("ef").addEventListener("submit",e=>{e.preventDefault();const a=+$("ea").value;if(!$("ed").value||!(a>0))return;
-  D.exp.push({id:uid(),date:$("ed").value,amt:a,cat:$("ec").value,by:$("eb").value,note:$("en").value.trim()});save();
-  $("ea").value="";$("en").value="";renderMoney()});
-$("et").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;
+  D.exp.push({id:uid(),date:$("ed").value,amt:a,cat:$("ec").value,by:$("eb").value,note:$("en").value.trim(),rc:rcData});
+  try{localStorage.setItem(K,JSON.stringify(D))}catch(err){D.exp.pop();$("emsg").textContent="Storage is full on this device. Download a backup, then remove old expenses.";return}
+  $("ea").value="";$("en").value="";$("er").value="";rcData="";$("erp").classList.add("hide");$("emsg").textContent="Saved.";renderMoney()});
+$("rdc").addEventListener("click",()=>$("rd").close());
+$("et").addEventListener("click",e=>{const r=e.target.closest("[data-rc]");if(r){const x=D.exp.find(y=>y.id===r.dataset.rc);if(x&&okImg(x.rc)){$("rdi").src=x.rc;$("rdT").textContent=`Receipt · ${x.cat} · $${(+x.amt).toFixed(2)} · ${nice(x.date)}`;$("rd").showModal()}return}
+  const b=e.target.closest("[data-x]");if(!b)return;
   if(b.dataset.arm){D.exp=D.exp.filter(x=>x.id!==b.dataset.x);save();renderMoney()}else{b.dataset.arm=1;b.textContent="Sure?"}});
 $("mp").addEventListener("click",()=>{mm.setMonth(mm.getMonth()-1);renderMoney()});
 $("mn").addEventListener("click",()=>{mm.setMonth(mm.getMonth()+1);renderMoney()});
@@ -378,7 +436,7 @@ $("exp").addEventListener("click",()=>{const b=new Blob([JSON.stringify(D,null,1
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`hamo-backup-${ymd(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
   $("bmsg").textContent="Backup downloaded. Send it to the others or keep it safe."});
 $("imp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
-  try{const v=JSON.parse(await f.text());if(!Array.isArray(v.jobs))throw 0;D={jobs:v.jobs,exp:v.exp||[]};save();renderAll();
+  try{const v=JSON.parse(await f.text());if(!Array.isArray(v.jobs))throw 0;D={jobs:v.jobs,exp:v.exp||[]};fix();save();renderAll();
     $("bmsg").textContent=`Loaded ${D.jobs.length} jobs and ${D.exp.length} expenses.`}catch(err){$("bmsg").textContent="That file isn't a Hamo backup."}
   e.target.value=""});
 

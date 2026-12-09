@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamo Pressure Services</title>
+<meta name="claude:search" content="A one-page website for a Brisbane home pressure washing business, with services and starting prices, an instant price estimator, how it works, service areas, FAQs and a quote request form. Bold blue and orange design with an illustrated house whose driveway is half washed clean. A small-business landing page for a local trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident local tradie; clear prices, no fluff
+   IDEA: a driveway half-washed: the clean stripe is the brand
+   PICTURE: Queenslander on stilts, grimy drive with a bright clean lane being washed
+   COLOUR/TYPE: fresh aqua #0b3d82 dominant, wet-concrete charcoal support, sun yellow accent; Archivo + Inter
+   LAYOUT: sticky nav, full-bleed aqua hero, white bands, charcoal quote band, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a22);--soft:light-dark(#eef7fc,#13242f);--ink:light-dark(#13212b,#e9f3f8);--mute:light-dark(#4d5f6b,#a7bac6);--aqua:#0b3d82;--aquad:light-dark(#0a3470,#6aaef5);--sun:#ff7a1a;--char:#1c2a33;--line:light-dark(#d6e6ef,#24394a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900}h3{font-size:20px;font-weight:700}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--sun);color:#fff}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:900 20px Archivo,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(90deg,#8a8f86 50%,var(--aqua) 50%);display:block}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{color:var(--ink);text-decoration:none;font-weight:500}
+nav .links a:hover{color:var(--aquad)}nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:700px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Hamo Pressure Services</a>
+  <div class="links"><a href="#services">Services</a><a href="#estimate">Estimate</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
+  <a class="btn" href="#quote">Free quote</a>
+</div></nav>
+
+<style>
+.hero{background:var(--aqua);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:900}
+.hero p{font-size:18px;max-width:34em;margin:0 0 24px;color:#e3efff}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:0 0 clamp(32px,5vw,72px);list-style:none;font-weight:600}
+.ticks li::before{content:"✓ ";color:var(--sun)}
+.scene{display:block;width:100%;height:auto}
+@keyframes spray{0%,100%{opacity:.35}50%{opacity:.9}}.mist{animation:spray 1.4s ease-in-out infinite}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ticks{margin-bottom:8px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Brisbane driveways, paths and homes, washed like new</h1>
+    <p>We pressure wash concrete, pavers and decks, and soft wash house walls, so mould, grime and tyre marks are gone without damaging your surfaces.</p>
+    <div class="cta"><a class="btn" href="#quote">Get a free quote</a><a class="btn alt" href="#estimate">Estimate my price</a></div>
+    <ul class="ticks"><li>Fully insured</li><li>Fixed quotes, no surprises</li><li>Eco-friendly cleaners</li></ul>
+  </div>
+  <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="A Queenslander house with its driveway half washed clean">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9f0"/><stop offset="1" stop-color="#cfe6fd"/></linearGradient>
+      <linearGradient id="grime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d7f72"/><stop offset="1" stop-color="#5d6155"/></linearGradient>
+      <linearGradient id="clean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f5"/><stop offset="1" stop-color="#d7dedf"/></linearGradient>
+      <pattern id="spots" width="24" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" fill="#4b5046" opacity=".5"/><circle cx="17" cy="12" r="2" fill="#3f4a3a" opacity=".45"/></pattern>
+    </defs>
+    <rect width="640" height="440" rx="22" fill="url(#sky)"/>
+    <circle cx="540" cy="80" r="40" fill="#ff7a1a"/><circle cx="540" cy="80" r="58" fill="#ff7a1a" opacity=".2"/>
+    <ellipse cx="120" cy="300" rx="140" ry="60" fill="#3c9a5f"/><ellipse cx="560" cy="300" rx="140" ry="50" fill="#47a86a"/>
+    <!-- palm -->
+    <path d="M78 300 q8-90 2-150" stroke="#8a6a44" stroke-width="9" fill="none"/>
+    <g fill="#2f8c55"><path d="M80 150 q-50-6-70 22 q40-14 70-22z"/><path d="M80 150 q50-10 72 18 q-42-10-72-18z"/><path d="M80 150 q-20-40-60-46 q36 14 60 46z"/><path d="M80 150 q26-38 64-40 q-38 14-64 40z"/></g>
+    <!-- house on stilts -->
+    <g>
+      <rect x="230" y="232" width="10" height="56" fill="#6d4f35"/><rect x="330" y="232" width="10" height="56" fill="#6d4f35"/><rect x="430" y="232" width="10" height="56" fill="#6d4f35"/>
+      <rect x="214" y="138" width="242" height="98" fill="#fbf7ee"/><rect x="214" y="226" width="242" height="10" fill="#e3dccb"/>
+      <path d="M196 142 L335 72 L474 142 Z" fill="#a33b2e"/><path d="M196 142 L335 72 L335 82 L212 144 Z" fill="#c4544a"/>
+      <rect x="244" y="162" width="44" height="46" fill="#2f6f9a"/><rect x="382" y="162" width="44" height="46" fill="#2f6f9a"/>
+      <rect x="244" y="162" width="44" height="8" fill="#8fd0f0"/><rect x="382" y="162" width="44" height="8" fill="#8fd0f0"/>
+      <rect x="316" y="166" width="38" height="70" fill="#1e5a80"/>
+      <g fill="#fff"><rect x="214" y="214" width="242" height="4"/><rect x="226" y="198" width="4" height="20"/><rect x="250" y="198" width="4" height="20"/><rect x="274" y="198" width="4" height="20"/><rect x="394" y="198" width="4" height="20"/><rect x="418" y="198" width="4" height="20"/><rect x="442" y="198" width="4" height="20"/></g>
+      <path d="M335 236 l-30 52 h60 z" fill="#e3dccb"/>
+    </g>
+    <!-- driveway: grimy left, clean lane right -->
+    <path d="M250 288 L420 288 L560 440 L110 440 Z" fill="url(#grime)"/>
+    <path d="M250 288 L420 288 L560 440 L110 440 Z" fill="url(#spots)"/>
+    <path d="M335 288 L420 288 L560 440 L335 440 Z" fill="url(#clean)"/>
+    <path d="M335 288 L335 440" stroke="#ffffff" stroke-width="3" opacity=".8"/>
+    <g stroke="#c3cccd" stroke-width="2"><path d="M180 370 H520"/><path d="M215 330 H470"/></g>
+    <!-- washer and spray -->
+    <g transform="translate(322 352)">
+      <path d="M0 0 l-46 50" stroke="#1c2a33" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-14" y="-10" width="20" height="14" rx="3" fill="#ff7a1a"/>
+      <path class="mist" d="M2 2 q30 30 22 70 l-48 0 q10-40 26-70z" fill="#e8f7ff"/>
+    </g>
+    <path d="M-10 0" />
+    <g fill="#ffffff"><circle cx="372" cy="408" r="4"/><circle cx="392" cy="396" r="3"/><circle cx="356" cy="420" r="3"/></g>
+    <rect x="18" y="400" width="104" height="26" rx="13" fill="#1c2a33" opacity=".8"/><text x="70" y="418" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">Before</text>
+    <rect x="518" y="400" width="104" height="26" rx="13" fill="#ff7a1a"/><text x="570" y="418" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle">After</text>
+  </svg>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.svc{background:var(--soft);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.svc svg{width:44px;height:44px;margin-bottom:12px}
+.svc p{margin:0 0 14px;color:var(--mute)}
+.svc .from{margin-top:auto;font:700 18px Archivo,sans-serif;white-space:nowrap}.svc .from span{font:400 14px Inter,sans-serif;color:var(--mute)}
+.intro{max-width:40em;color:var(--mute);font-size:17px;margin:0}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2>What we clean</h2>
+  <p class="intro">High pressure for hard surfaces, gentle soft wash for paint and render. Every job is quoted as a fixed price before we start.</p>
+  <div class="grid" id="svcs"></div>
+  <p class="note" style="margin-top:14px">Sample starting prices, set at typical Brisbane rates. Final price depends on size, surface and how dirty it is.</p>
+</div></section>
+
+<style>
+.est{background:var(--soft)}
+.est .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+label{font-weight:600;display:block;margin-bottom:6px}
+select,input,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--aqua);border:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips label{font-weight:500;display:flex;gap:8px;align-items:center;margin:0;padding:10px 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;min-height:44px}
+.chips input{width:auto;min-height:0;accent-color:var(--aqua)}
+.result{background:var(--aqua);color:#fff;border-radius:20px;padding:clamp(22px,3vw,34px)}
+.result .big{font:900 clamp(44px,7vw,76px)/1 Archivo,sans-serif;white-space:nowrap;margin:6px 0 10px}
+.result p{margin:0;color:#e3efff}
+@media(max-width:820px){.est .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band est" id="estimate"><div class="wrap">
+  <div class="calc">
+    <h2 style="font-size:clamp(28px,3.4vw,38px)">Estimate your price</h2>
+    <div><label for="job">What needs cleaning?</label><select id="job"></select></div>
+    <div><div class="row"><label for="area">Approximate area</label><strong id="areaOut" style="white-space:nowrap"></strong></div>
+      <input type="range" id="area" min="10" max="300" step="5" value="60"><p class="note" id="hint" style="margin:4px 0 0"></p></div>
+    <div><span style="font-weight:600;display:block;margin-bottom:6px">How dirty is it?</span>
+      <div class="chips" id="dirt"><label><input type="radio" name="d" value="1" checked>Light</label><label><input type="radio" name="d" value="1.2">Moderate</label><label><input type="radio" name="d" value="1.45">Heavy mould or oil</label></div></div>
+    <div class="chips"><label><input type="checkbox" id="seal">Add sealing (hard surfaces)</label></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div style="font-weight:600">Your estimated price</div>
+    <div class="big" id="price">$0</div>
+    <p id="breakdown"></p>
+    <p style="margin-top:18px"><a class="btn" href="#quote" id="useEst">Lock in a fixed quote</a></p>
+    <p class="note" style="color:#cfe2fb;margin-top:14px">An estimate only, incl. GST. We confirm a fixed price after seeing photos or the site.</p>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:28px;counter-reset:s}
+.step{border-top:4px solid var(--aqua);padding-top:16px}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#fff;font:900 18px Archivo,sans-serif;margin-bottom:10px}
+.step p{margin:0;color:var(--mute)}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>Booked in three easy steps</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Send a few photos</h3><p>Use the form below or text us photos of the area. We reply with a fixed quote, usually the same day.</p></div>
+    <div class="step"><b>2</b><h3>Pick a time</h3><p>Choose a day that suits. You don't need to be home, just leave an outdoor tap and power point free.</p></div>
+    <div class="step"><b>3</b><h3>Enjoy the clean</h3><p>We wash, rinse and tidy up. You only pay once you're happy with the result.</p></div>
+  </div>
+</div></section>
+
+<style>
+.areas{background:var(--soft)}.areas .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,56px)}
+.subs{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.subs span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500}
+@media(max-width:820px){.areas .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band areas"><div class="wrap">
+  <div><h2>Where we work</h2><p class="intro">Brisbane north, south, east and west, plus Moreton Bay, Logan and Redlands. Not sure if we come to you? Just ask.</p></div>
+  <div class="subs" id="subs"></div>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font:700 18px Archivo,sans-serif;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq details p{margin:0 0 16px;color:var(--mute);max-width:46em}
+</style>
+<section class="band faq" id="faq"><div class="wrap" style="max-width:860px">
+  <h2>Common questions</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<style>
+.quote{background:var(--char);color:#eef6fa}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,56px)}
+.quote .intro{color:#b9cad4}.quote form{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.quote .full{grid-column:1/-1}.quote input,.quote select,.quote textarea{background:#24353f;border-color:#3a4f5c;color:#fff}
+.contact{margin-top:22px;display:grid;gap:6px;font-size:17px}.contact a{color:var(--sun);font-weight:600}
+.done{background:#24353f;border-radius:16px;padding:22px;display:none}
+@media(max-width:820px){.quote .wrap,.quote form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band quote" id="quote"><div class="wrap">
+  <div>
+    <h2>Get your free quote</h2>
+    <p class="intro">Tell us what needs cleaning and we'll come back with a fixed price.</p>
+    <div class="contact">
+      <div>Call or text: <a href="tel:0400000000">0400 000 000</a></div>
+      <div>Email: <a href="mailto:hello@hamopressureservices.com.au">hello@hamopressureservices.com.au</a></div>
+      <div class="note" style="color:#9fb3bf">Mon–Sat, 7am–5pm. Phone, email and ABN are placeholders to replace.</div>
+    </div>
+  </div>
+  <div>
+    <form id="qf" novalidate>
+      <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div>
+      <div><label for="s">Suburb</label><input id="s" required autocomplete="address-level2"></div>
+      <div><label for="qj">Service</label><select id="qj"></select></div>
+      <div class="full"><label for="m">Details</label><textarea id="m" rows="4" placeholder="E.g. double driveway and front path, some oil stains"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Request my quote</button> <span class="note" id="err" style="color:#ffb4a8;margin-left:8px"></span></div>
+    </form>
+    <div class="done" id="done" role="status"><h3>Thanks, request ready</h3><p id="doneTxt" style="margin:0 0 14px;color:#b9cad4"></p><button class="btn" type="button" id="copy">Copy request</button> <span class="note" id="copied" style="color:#9fb3bf"></span></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:#121c22;color:#9fb3bf;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span><strong style="color:#fff">Hamo Pressure Services</strong> · Brisbane, QLD</span><span>ABN 00 000 000 000 · Fully insured</span></div></footer>
+
+<script>
+{
+const S=[
+ {k:"drive",n:"Driveways",d:"Concrete, exposed aggregate and pavers. Lifts mould, tyre marks and oil.",from:150,rate:3.5,min:150,hint:"A double driveway is about 40–60 m²",hard:1,ic:'<rect x="6" y="26" width="32" height="12" rx="2" fill="#8a8f86"/><rect x="22" y="26" width="16" height="12" fill="#0b3d82"/><path d="M14 8l8 18" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round"/>'},
+ {k:"path",n:"Paths & patios",d:"Footpaths, pool surrounds, patios and entertaining areas.",from:120,rate:4,min:120,hint:"A typical patio is 15–30 m²",hard:1,ic:'<rect x="6" y="10" width="14" height="10" rx="2" fill="#0b3d82"/><rect x="24" y="10" width="14" height="10" rx="2" fill="#8a8f86"/><rect x="6" y="24" width="14" height="10" rx="2" fill="#8a8f86"/><rect x="24" y="24" width="14" height="10" rx="2" fill="#0b3d82"/>'},
+ {k:"house",n:"House soft wash",d:"Low-pressure wash for walls, eaves and render. Safe on paint and weatherboards.",from:350,rate:3.2,min:350,hint:"Use the home's floor area, e.g. 150–250 m²",hard:0,ic:'<path d="M6 22L22 8l16 14v16H6z" fill="#0b3d82"/><rect x="18" y="26" width="8" height="12" fill="#ff7a1a"/>'},
+ {k:"deck",n:"Decks & fences",d:"Timber and composite decks, fences and retaining walls. Ready for oiling.",from:180,rate:5,min:180,hint:"A medium deck is 20–40 m²",hard:1,ic:'<g fill="#b58252"><rect x="6" y="10" width="6" height="28"/><rect x="16" y="10" width="6" height="28"/><rect x="26" y="10" width="6" height="28"/></g><rect x="4" y="18" width="34" height="4" fill="#0b3d82"/>'},
+ {k:"lease",n:"End of lease & pre-sale",d:"Whole-property exterior packages for tenants, landlords and agents.",from:299,rate:3,min:299,hint:"Add up driveway, paths and outdoor areas",hard:1,ic:'<rect x="8" y="8" width="26" height="30" rx="3" fill="#fff" stroke="#0b3d82" stroke-width="3"/><path d="M14 22l5 5 9-10" stroke="#ff7a1a" stroke-width="4" fill="none" stroke-linecap="round"/>'}
+];
+const money=v=>"$"+Math.round(v).toLocaleString("en-AU");
+const $=id=>document.getElementById(id);
+$("svcs").innerHTML=S.map(s=>`<div class="svc"><svg viewBox="0 0 44 44" aria-hidden="true">${s.ic}</svg><h3>${s.n}</h3><p>${s.d}</p><div class="from">from ${money(s.from)} <span>incl. GST</span></div></div>`).join("");
+const opts=S.map(s=>`<option value="${s.k}">${s.n}</option>`).join("");
+$("job").innerHTML=opts;$("qj").innerHTML=opts+'<option value="other">Something else</option>';
+
+const calc=()=>{
+  const s=S.find(x=>x.k===$("job").value),a=+$("area").value;
+  const dirt=+document.querySelector('input[name=d]:checked').value;
+  const seal=$("seal").checked&&s.hard;
+  $("seal").closest("label").style.opacity=s.hard?1:.45;$("seal").disabled=!s.hard;
+  const clean=Math.max(s.min,a*s.rate*dirt),sv=seal?a*8:0,tot=clean+sv;
+  $("areaOut").textContent=a+" m²";$("hint").textContent=s.hint;
+  $("price").textContent=money(tot*.9)+"–"+money(tot*1.15).slice(1);
+  $("breakdown").textContent=`${s.n}, about ${a} m²`+(seal?`, cleaning plus sealing (about ${money(sv)})`:"")+(clean===s.min&&!seal?". Minimum job charge applies.":".");
+};
+["job","area","seal"].forEach(i=>$(i).addEventListener("input",calc));
+document.querySelectorAll('input[name=d]').forEach(r=>r.addEventListener("change",calc));
+calc();
+$("useEst").addEventListener("click",()=>{$("qj").value=$("job").value;$("m").value=`About ${$("area").value} m². My estimate was ${$("price").textContent}.`});
+
+$("subs").innerHTML=["Brisbane CBD","Chermside","Aspley","The Gap","Indooroopilly","Kenmore","Carindale","Wynnum","Sunnybank","Mount Gravatt","North Lakes","Redcliffe","Springwood","Cleveland","Capalaba","Ipswich"].map(x=>`<span>${x}</span>`).join("");
+
+const F=[
+ ["Will pressure washing damage my surfaces?","Not when it's done right. We use high pressure only on hard surfaces like concrete and pavers, and a low-pressure soft wash with cleaning solution on paint, render and timber."],
+ ["Do I need to be home?","No. We just need access to the area, an outdoor tap and a power point. We'll send before and after photos when we're done."],
+ ["How long does it take?","Most driveways take 1–2 hours. A full house soft wash is usually half a day."],
+ ["Are your cleaning products safe for pets and gardens?","We use biodegradable cleaners, pre-wet nearby plants and rinse thoroughly. Keep pets inside while we work and until surfaces dry."],
+ ["What about water runoff?","We manage runoff so dirty water and cleaning products don't go straight into stormwater drains."],
+ ["How often should I get it done?","In Brisbane's humid climate, most homes look best with a clean every 12–18 months. Shady or pool areas may need it more often."],
+ ["What if it rains?","We watch the forecast and will contact you to reschedule at no cost if the weather turns."]
+];
+$("faqs").innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+let req="";
+$("qf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("n").value.trim(),p=$("p").value.trim(),s=$("s").value.trim();
+  if(!n||!p||!s){$("err").textContent="Please add your name, phone and suburb.";return}
+  $("err").textContent="";
+  const job=$("qj").selectedOptions[0].textContent;
+  req=`Quote request\nName: ${n}\nPhone: ${p}\nSuburb: ${s}\nService: ${job}\nDetails: ${$("m").value.trim()||"-"}`;
+  $("doneTxt").textContent=`This form isn't connected to an inbox yet, so copy your request and send it by text or email to the details on the left. ${n}, ${job} in ${s}.`;
+  $("qf").style.display="none";$("done").style.display="block";
+});
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(req);$("copied").textContent="Copied"}catch(e){$("copied").textContent="Couldn't copy, please select and copy manually"}
+});
+}
+</script>
+</body>
+</html>
